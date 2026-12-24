@@ -1,12 +1,14 @@
 class Solution {
 public:
     vector<int> findDisappearedNumbers(vector<int>& nums) {
-        set<int> s(nums.begin(), nums.end());
-        int end = nums.size();
+        vector<bool> seen(nums.size()+1, false);
         vector<int> ans;
 
-        for(int i = 1; i <= end; i++ ){
-            if(!s.count(i)) ans.push_back(i);
+        for(int i = 0; i < nums.size(); i++){
+            seen[nums[i]] = true;
+        }
+        for (int i = 1; i <= nums.size(); i++) {
+            if (seen[i] == false) ans.push_back(i);
         }
         return ans;
     }
